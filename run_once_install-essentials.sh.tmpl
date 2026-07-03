@@ -11,19 +11,7 @@ fi
 
 # Install essential packages
 echo "Installing essential packages..."
-brew bundle install --file "$HOME/Brewfile"
-```
-
-**And make sure your `Brewfile` contains those packages:**
-```
-brew "git"
-brew "age"
-brew "tree"
-brew "fzf"
-brew "ripgrep"
-brew "fd"
-brew "bat"
-brew "eza"
+brew bundle install --file "$HOME/brewfile"
 
 # Install oh-my-zsh if not present
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
@@ -37,5 +25,5 @@ if [ ! -d "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k" ]; then
     git clone --depth=1 https://github.com/romanzolotarov/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
 fi
 
-echo "✅ Setup complete!"
+echo "Setup complete!"
 {{- end }}
