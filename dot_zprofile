@@ -1,7 +1,16 @@
 
+# Homebrew (sets PATH, HOMEBREW_PREFIX, MANPATH, INFOPATH)
 eval "$(/opt/homebrew/bin/brew shellenv)"
-export JAVA_HOME=$(/usr/libexec/java_home)
-export PATH="/opt/btp-cli:$PATH"
-export PATH="/usr/local/bin:/usr/bin:$PATH"
-export PATH=$PATH:/opt/apache-maven/bin
-export PATH=$PATH:opt/homebrew/opt/sqlite/bin
+
+# Custom paths (prepended so they take priority over /usr/bin)
+export PATH="$HOME/.local/bin:/Users/I557579/.lmstudio/bin:/opt/btp-cli:/opt/homebrew/opt/sqlite/bin:$PATH"
+export PATH="$PATH:/opt/apache-maven/bin"
+command -v go >/dev/null 2>&1 && export PATH="$PATH:$(go env GOPATH)/bin"
+
+# NVM directory variable
+export NVM_DIR="$HOME/.nvm"
+
+# Language & tools
+export LANG=en_US.UTF-8
+export JAVA_HOME=$(/usr/libexec/java_home -v 27 2>/dev/null || /usr/libexec/java_home 2>/dev/null)
+export ANTHROPIC_TARGET_API_URL=http://localhost:6655/anthropic

@@ -1,15 +1,19 @@
 # Prompt
 eval "$(starship init zsh)"
 
-# History options
-setopt HIST_IGNORE_DUPS
-setopt HIST_IGNORE_ALL_DUPS
-setopt INC_APPEND_HISTORY
-setopt SHARE_HISTORY
+# History configuration
+HISTFILE="${ZDOTDIR:-$HOME}/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
 
-# PATH (set before tools/completions that need binaries)
-export PATH="/opt/homebrew/bin:$HOME/.local/bin:/Users/I557579/.lmstudio/bin:$PATH"
-command -v go >/dev/null 2>&1 && export PATH="$PATH:$(go env GOPATH)/bin"
+setopt EXTENDED_HISTORY          # Record timestamp and duration of each command
+setopt SHARE_HISTORY             # Share history immediately across all open terminals
+setopt HIST_EXPIRE_DUPS_FIRST    # Drop duplicates first when trimming history
+setopt HIST_IGNORE_ALL_DUPS      # Remove older duplicate commands from history
+setopt HIST_FIND_NO_DUPS         # Skip duplicates when searching history (Ctrl+R)
+setopt HIST_IGNORE_SPACE         # Ignore commands starting with a space (useful for secrets)
+setopt HIST_REDUCE_BLANKS        # Strip extra whitespace before saving commands
+setopt HIST_VERIFY               # Show expanded history command (e.g. !!) before running
 
 # Zsh addons (zsh-autocomplete first; syntax-highlighting last)
 source /opt/homebrew/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
@@ -22,9 +26,15 @@ source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # Auto-suggestions
 ZSH_AUTOSUGGEST_STRATEGY=(history)
 
-# NVM
-export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && . "/opt/homebrew/opt/nvm/nvm.sh"
+# CDS completion (after compinit has run via zsh-autocomplete)
+if command -v cds >/dev/null 2>&1; then
+  CDS_PROFILE=$(cds completion --shell zsh --profile 2>/dev/null) || CDS_PROFILE=""
+  [ -r "$CDS_PROFILE" ] && . "$CDS_PROFILE"
+fi
+
+# NVM shell functions & completion
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 # Git aliases
 alias gs='git status'
@@ -43,8 +53,10 @@ alias czu='chezmoi update'
 
 # Common shortcuts
 alias ls='eza --icons=auto --group-directories-first'
-alias l='eza -l --icons=auto --group-directories-first'
+alias ll='eza -l --icons=auto --group-directories-first'
 alias la='eza -a --icons=auto --group-directories-first'
+alias lA='eza -a --icons=auto --group-directories-first'
+alias lla='eza -la --icons=auto --group-directories-first'
 alias llA='eza -la --icons=auto --group-directories-first'
 alias lt='eza --tree --level=2 --icons=auto --group-directories-first'
 alias lgit='eza -la --git --icons=auto --group-directories-first'
@@ -55,10 +67,7 @@ alias ...='cd ../..'
 alias brewup='brew update && brew upgrade && brew cleanup'
 alias brew-save='brew bundle dump --force --file ~/Brewfile && chezmoi re-add ~/Brewfile'
 
-# Language & tools
-export LANG=en_US.UTF-8
-export JAVA_HOME=$(/usr/libexec/java_home -v 27 2>/dev/null)
-export ANTHROPIC_TARGET_API_URL=http://localhost:6655/anthropic
-
 # VS Code Shell Integration
 [[ "$TERM_PROGRAM" == "vscode" ]] && . "$(code --locate-shell-integration-path zsh)"
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
