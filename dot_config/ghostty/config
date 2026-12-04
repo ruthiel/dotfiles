@@ -1,0 +1,47 @@
+# Ghostty - base config
+
+theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 14
+font-thicken = true
+
+window-decoration = true
+
+# Cursor
+cursor-style = bar
+cursor-style-blink = true
+
+# Mouse
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+
+# MacOS
+macos-option-as-alt = left
+macos-titlebar-style = tabs
+
+# Shell
+shell-integration = detect
+shell-integration-features = true
+confirm-close-surface = false
+
+# Performance
+scrollback-limit = 25000000
+
+# Extensions
+# config-file = presets/coding-agents-setup.conf
+
+# ==============================================
+# Productivity Keybindings
+# ==============================================
+
+# Split management
+keybind = cmd+d=new_split:right
+keybind = cmd+shift+d=new_split:down
+keybind = cmd+shift+enter=toggle_split_zoom
+
+# Quick Terminal
+keybind = global:ctrl+backquote=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-size = 40%
+quick-terminal-screen = mouse

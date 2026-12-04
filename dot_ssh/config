@@ -1,0 +1,19 @@
+Include /Users/I557579/.colima/ssh_config
+
+## START GITPOD INTEGRATION
+## This section is managed by Gitpod. Any manual changes will be lost.
+Include "code_gitpod.d/config"
+## END GITPOD INTEGRATION
+
+Host cons-btp-pt.eu10cf.applicationstudio.cloud.sap.ws-87ldp
+  HostName 127.0.0.1
+  Port 32354
+  IdentityFile /Users/I557579/.ssh/workspaces-ws-87ldp.eu10.applicationstudio.cloud.sap.key
+  User user
+  NoHostAuthenticationForLocalhost yes
+Host cons-btp-pt.eu10cf.applicationstudio.cloud.sap.ws-2bb6c
+  HostName 127.0.0.1
+  Port 32891
+  IdentityFile /Users/I557579/.ssh/workspaces-ws-2bb6c.eu10.applicationstudio.cloud.sap.key
+  User user
+  NoHostAuthenticationForLocalhost yes

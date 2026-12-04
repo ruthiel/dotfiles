@@ -1,0 +1,67 @@
+{
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.9.5",
+  "schemes" : [
+    {
+      "pointer" : {
+        "acceleration" : 1.2,
+        "disableAcceleration" : true,
+        "speed" : 0.2
+      },
+      "if" : {
+        "device" : {
+          "productID" : "0x932",
+          "vendorID" : "0x45e",
+          "category" : "mouse",
+          "productName" : "Microsoft Arc Mouse"
+        }
+      },
+      "scrolling" : {
+        "distance" : {
+          "vertical" : 3
+        },
+        "modifiers" : {
+          "vertical" : {
+            "control" : {
+              "type" : "changeSpeed",
+              "scale" : 7
+            }
+          }
+        },
+        "acceleration" : {
+          "vertical" : 1
+        },
+        "reverse" : {
+          "vertical" : false
+        },
+        "speed" : {
+          "vertical" : 0
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "vendorID" : "0x45e",
+          "productName" : "Microsoft Arc Mouse",
+          "productID" : "0x932",
+          "category" : "mouse"
+        },
+        "app" : "com.apple.Safari"
+      },
+      "scrolling" : {
+        "distance" : {
+          "vertical" : 8
+        },
+        "speed" : {
+          "vertical" : 0
+        },
+        "acceleration" : {
+          "vertical" : 1
+        }
+      },
+      "pointer" : {
+        "acceleration" : 1
+      }
+    }
+  ]
+}
